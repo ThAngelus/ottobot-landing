@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OttoBot Agenda</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #F97316;
+  --orange-light: #FED7AA;
+  --orange-dark: #C2410C;
+  --white: #F8FAFC;
+  --gray-dark: #374151;
+  --gray-mid: #6B7280;
+  --gray-light: #F1F5F9;
+  --bg: #FFFBF7;
+  --text: #1C1917;
+  --text-soft: #57534E;
+  --accent-blue: #3B82F6;
+  --accent-green: #10B981;
+  --accent-purple: #8B5CF6;
+  --accent-pink: #EC4899;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #1C1917 0%, #292524 60%, #3C1A07 100%);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(249,115,22,0.15);
+  border: 1px solid rgba(249,115,22,0.4);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FED7AA;
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  animation: fadeUp 0.7s ease both;
+}
+
+.blink-dot {
+  width: 7px; height: 7px;
+  background: var(--orange);
+  border-radius: 50%;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(0.7); }
+}
+
+/* ── ROBOT ILLUSTRATION ── */
+.robot-container {
+  margin: 0 auto 2.5rem;
+  position: relative;
+  width: 180px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.robot-glow {
+  position: absolute;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.3), transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); }
+}
+
+.robot-svg {
+  width: 180px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(249,115,22,0.3));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+
+.hero-title .otto { color: white; }
+.hero-title .bot { color: var(--orange); }
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  max-width: 500px;
+  line-height: 1.8;
+  font-weight: 400;
+  margin-bottom: 3rem;
+  animation: fadeUp 0.7s 0.25s ease both;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.pill {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pill-orange { background: rgba(249,115,22,0.2); color: #FED7AA; border: 1px solid rgba(249,115,22,0.35); }
+.pill-white { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); }
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: fadeUp 1s 1s ease both;
+}
+
+.arrow-down {
+  width: 18px; height: 18px;
+  border-right: 2px solid rgba(249,115,22,0.5);
+  border-bottom: 2px solid rgba(249,115,22,0.5);
+  transform: rotate(45deg);
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(5px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 5rem 2rem; }
+
+.wrapper { max-width: 880px; margin: 0 auto; }
+
+.section-chip {
+  display: inline-block;
+  background: var(--orange-light);
+  color: var(--orange-dark);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.section-intro {
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  line-height: 1.8;
+  max-width: 580px;
+  margin-bottom: 3rem;
+}
+
+/* ── QUÉ PUEDE HACER ── */
+.what-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.what-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.75rem;
+  border: 1.5px solid #F1EDE9;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.what-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+
+.what-emoji {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.what-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.what-desc {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ── CÓMO FUNCIONA ── */
+.how-section { background: #1C1917; color: white; }
+
+.how-section .section-chip {
+  background: rgba(249,115,22,0.2);
+  color: #FED7AA;
+}
+
+.how-section .section-title { color: white; }
+.how-section .section-intro { color: rgba(255,255,255,0.6); }
+
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.5rem;
+  position: relative;
+}
+
+.step-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(249,115,22,0.2);
+  border-radius: 18px;
+  padding: 1.75rem 1.5rem;
+  position: relative;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.step-card:hover {
+  background: rgba(249,115,22,0.08);
+  border-color: rgba(249,115,22,0.5);
+}
+
+.step-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(249,115,22,0.2);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.step-icon { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+
+.step-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.4rem;
+}
+
+.step-body {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+}
+
+/* ── ESTADOS DE ÁNIMO ── */
+.moods-section { background: var(--gray-light); }
+
+.moods-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.mood-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.75rem 1rem;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.mood-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+
+.mood-card.m-default:hover { border-color: #10B981; }
+.mood-card.m-happy:hover { border-color: #F59E0B; }
+.mood-card.m-tired:hover { border-color: #8B5CF6; }
+.mood-card.m-angry:hover { border-color: #EF4444; }
+
+.mood-screen {
+  width: 72px; height: 72px;
+  background: #0A0A0A;
+  border-radius: 12px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #333;
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px);
+}
+
+.mood-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.mood-meaning {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/* ── LDR ── */
+.ldr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 0;
+}
+
+.ldr-card {
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ldr-card.day {
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+  border: 2px solid #FCD34D;
+}
+
+.ldr-card.night {
+  background: linear-gradient(135deg, #1E1B4B, #312E81);
+  border: 2px solid #4338CA;
+  color: white;
+}
+
+.ldr-big-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+
+.ldr-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.ldr-card.day .ldr-title { color: #92400E; }
+.ldr-card.night .ldr-title { color: #C7D2FE; }
+
+.ldr-sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ldr-card.day .ldr-sub { color: #B45309; }
+.ldr-card.night .ldr-sub { color: #A5B4FC; }
+
+.ldr-list { list-style: none; }
+
+.ldr-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.ldr-card.night .ldr-list li { border-bottom-color: rgba(255,255,255,0.07); }
+
+.ldr-list li:last-child { border-bottom: none; }
+
+.ldr-card.day .ldr-list li { color: #78350F; }
+.ldr-card.night .ldr-list li { color: #E0E7FF; }
+
+.check-yes { color: #10B981; font-size: 16px; }
+.check-no { color: #EF4444; font-size: 16px; }
+
+/* ── APP SECTION ── */
+.app-section {
+  background: linear-gradient(135deg, #F97316 0%, #C2410C 100%);
+  color: white;
+}
+
+.app-section .section-chip {
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.app-section .section-title { color: white; }
+.app-section .section-intro { color: rgba(255,255,255,0.75); }
+
+.app-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.action-item {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  transition: background 0.2s, transform 0.2s;
+  cursor: default;
+}
+
+.action-item:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-3px);
+}
+
+.action-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+
+.action-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: white;
+}
+
+/* ── MOVIMIENTOS ── */
+.moves-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.move-card {
+  background: white;
+  border: 1.5px solid #F1EDE9;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.move-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(249,115,22,0.12);
+}
+
+.move-emoji { font-size: 1.8rem; flex-shrink: 0; }
+
+.move-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.move-desc {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+/* ── FOTOS ── */
+.photos-section { background: #1C1917; }
+
+.photos-section .section-chip {
+  background: rgba(249,115,22,0.2);
+  color: #FED7AA;
+}
+
+.photos-section .section-title { color: white; }
+.photos-section .section-intro { color: rgba(255,255,255,0.55); }
+
+.photos-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(249,115,22,0.15);
+  border: 1px solid rgba(249,115,22,0.3);
+  border-radius: 100px;
+  padding: 8px 20px;
+  color: #FED7AA;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ── CTA ── */
+.cta {
+  background: var(--bg);
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.cta-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+
+.cta-title span { color: var(--orange); }
+
+.cta-sub {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  max-width: 480px;
+  margin: 0 auto 3rem;
+  line-height: 1.8;
+}
+
+.cta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+.cta-pill {
+  background: var(--gray-light);
+  color: var(--text-soft);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid #E7E0D8;
+}
+
+.footer {
+  border-top: 1px solid #EDE8E2;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 0.4rem;
+}
+
+.footer-sub {
+  font-size: 0.82rem;
+  color: var(--gray-mid);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .moods-grid { grid-template-columns: repeat(2,1fr); }
+  .ldr-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero::before"></div>
+
+
+  <!-- Robot SVG basado en las fotos reales -->
+  <div class="robot-container">
+    <div class="robot-glow"></div>
+    <svg class="robot-svg" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Audífonos -->
+      <path d="M30 72 Q90 10 150 72" stroke="#4B5563" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- Copa izquierda -->
+      <ellipse cx="30" cy="78" rx="18" ry="20" fill="#374151"/>
+      <ellipse cx="30" cy="78" rx="11" ry="13" fill="#4B5563"/>
+      <!-- Copa derecha -->
+      <ellipse cx="150" cy="78" rx="18" ry="20" fill="#374151"/>
+      <ellipse cx="150" cy="78" rx="11" ry="13" fill="#4B5563"/>
+      <!-- Cabeza (blanca) -->
+      <rect x="48" y="55" width="84" height="70" rx="8" fill="#F8FAFC"/>
+      <rect x="48" y="55" width="84" height="70" rx="8" fill="none" stroke="#E5E7EB" stroke-width="1"/>
+      <!-- Pantalla OLED negra -->
+      <rect x="60" y="68" width="60" height="40" rx="4" fill="#050505"/>
+      <!-- Ojos (animados) -->
+      <rect x="68" y="78" width="18" height="18" rx="4" fill="#F8FAFC">
+        <animate attributeName="scaleY" values="1;1;1;1;0.1;1;1" dur="3.5s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <rect x="94" y="78" width="18" height="18" rx="4" fill="#F8FAFC">
+        <animate attributeName="scaleY" values="1;1;1;1;0.1;1;1" dur="3.5s" begin="0.15s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+      </rect>
+      <!-- Reflejo en ojos -->
+      <rect x="71" y="81" width="6" height="6" rx="1.5" fill="rgba(0,0,0,0.25)"/>
+      <rect x="97" y="81" width="6" height="6" rx="1.5" fill="rgba(0,0,0,0.25)"/>
+      <!-- Cuerpo (naranja) -->
+      <rect x="48" y="126" width="84" height="52" rx="6" fill="#F97316"/>
+      <rect x="48" y="126" width="84" height="52" rx="6" fill="none" stroke="#EA6B0E" stroke-width="1"/>
+      <!-- Cable servos -->
+      <line x1="115" y1="168" x2="125" y2="172" stroke="#EAB308" stroke-width="2"/>
+      <line x1="115" y1="172" x2="125" y2="176" stroke="#EF4444" stroke-width="2"/>
+      <line x1="115" y1="176" x2="125" y2="180" stroke="#1C1917" stroke-width="2"/>
+      <!-- Pierna izquierda (blanca) -->
+      <rect x="62" y="178" width="24" height="22" rx="4" fill="#F8FAFC" stroke="#E5E7EB" stroke-width="1"/>
+      <!-- Tornillo pierna izq -->
+      <circle cx="74" cy="189" r="3" fill="#9CA3AF"/>
+      <!-- Pierna derecha (blanca) -->
+      <rect x="94" y="178" width="24" height="22" rx="4" fill="#F8FAFC" stroke="#E5E7EB" stroke-width="1"/>
+      <circle cx="106" cy="189" r="3" fill="#9CA3AF"/>
+      <!-- Pie izquierdo (gris) -->
+      <rect x="54" y="198" width="38" height="18" rx="7" fill="#4B5563"/>
+      <!-- Pie derecho (gris) -->
+      <rect x="88" y="198" width="38" height="18" rx="7" fill="#4B5563"/>
+    </svg>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="otto">OTTO</span><span class="bot">BOT</span>
+  </h1>
+  <div class="hero-tagline">Agenda Inteligente</div>
+
+  <p class="hero-desc">
+    Tu asistente personal en forma de robot. Te recuerda lo que importa, exactamente cuando lo necesitas con movimiento, sonido y personalidad propia.
+  </p>
+
+  <div class="hero-pills">
+    <span class="pill pill-orange">📱 Conectado a tu celular</span>
+    <span class="pill pill-orange">🖨️ Agenda tus actividades</span>
+    <span class="pill pill-orange">🤖 Organiza tu día</span>
+  </div>
+</div>
+
+
+<!-- QUÉ PUEDE HACER -->
+<section>
+  <div class="wrapper">
+    <div class="section-chip">¿Qué puede hacer?</div>
+    <h2 class="section-title">Un robot que hace<br>mucho más que recordar</h2>
+    <p class="section-intro">OttoBot no es una pantalla más. Es un compañero de escritorio con personalidad que reacciona al mundo real.</p>
+
+    <div class="what-grid">
+      <div class="what-card">
+        <span class="what-emoji">📅</span>
+        <div class="what-title">Guarda tus recordatorios</div>
+        <div class="what-desc">Agrégalos desde tu celular con la app. OttoBot los guarda y te avisa a la hora exacta.</div>
+      </div>
+      <div class="what-card">
+        <span class="what-emoji">🔔</span>
+        <div class="what-title">Te avisa con todo el cuerpo</div>
+        <div class="what-desc">Cuando llega la hora, suena, se mueve y muestra el mensaje en su pantalla. No te lo vas a perder.</div>
+      </div>
+      <div class="what-card">
+        <span class="what-emoji">😴</span>
+        <div class="what-title">Respeta cuando duermes</div>
+        <div class="what-desc">Si está oscuro, sabe que es de noche. No hace ruido ni se mueve. Solo muestra el mensaje en silencio.</div>
+      </div>
+      <div class="what-card">
+        <span class="what-emoji">😄</span>
+        <div class="what-title">Tiene estados de ánimo</div>
+        <div class="what-desc">Tócalo 4 segundos y cambia cómo se siente. Feliz, cansado, enojado o tranquilo.</div>
+      </div>
+      <div class="what-card">
+        <span class="what-emoji">🕐</span>
+        <div class="what-title">Siempre sabe la hora</div>
+        <div class="what-desc">Tiene un reloj interno de precisión que nunca se desincroniza, aunque lo apagues.</div>
+      </div>
+      <div class="what-card">
+        <span class="what-emoji">🌐</span>
+        <div class="what-title">Se controla por WiFi</div>
+        <div class="what-desc">Desde cualquier lugar puedes enviarle comandos para que haga animaciones especiales.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CÓMO FUNCIONA -->
+<section class="how-section">
+  <div class="wrapper">
+    <div class="section-chip">¿Cómo funciona?</div>
+    <h2 class="section-title">Simple. Automático. Inteligente.</h2>
+    <p class="section-intro">Cuando llega la hora de un recordatorio, OttoBot lo hace todo solo en segundos.</p>
+
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <span class="step-icon">⏰</span>
+        <div class="step-title">Revisa la hora</div>
+        <div class="step-body">Su reloj interno compara la hora exacta con tus recordatorios guardados.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <span class="step-icon">💡</span>
+        <div class="step-title">Detecta la luz</div>
+        <div class="step-body">Un sensor mide si hay luz. Si es de noche, cambia a modo silencioso automáticamente.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <span class="step-icon">📺</span>
+        <div class="step-title">Muestra el mensaje</div>
+        <div class="step-body">El texto aparece en su pantalla. Si es largo, lo desplaza para que puedas leerlo completo.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <span class="step-icon">🎉</span>
+        <div class="step-title">¡Reacciona!</div>
+        <div class="step-body">Si hay luz, suena, se mueve y hace una animación. Imposible ignorarlo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ESTADOS DE ÁNIMO -->
+<section class="moods-section">
+  <div class="wrapper">
+    <div class="section-chip">Personalidad</div>
+    <h2 class="section-title">OttoBot tiene emociones</h2>
+    <p class="section-intro">Toca su sensor 4 segundos y cambia cómo se ve en pantalla. Cada estado tiene su propia expresión única.</p>
+
+    <div class="moods-grid">
+      <div class="mood-card m-default">
+        <div class="mood-screen">
+          <svg width="58" height="28" viewBox="0 0 58 28">
+            <rect x="3" y="4" width="22" height="20" rx="4" fill="#F8FAFC"/>
+            <rect x="33" y="4" width="22" height="20" rx="4" fill="#F8FAFC"/>
+            <rect x="7" y="8" width="8" height="8" rx="2" fill="rgba(0,0,0,0.3)"/>
+            <rect x="37" y="8" width="8" height="8" rx="2" fill="rgba(0,0,0,0.3)"/>
+          </svg>
+        </div>
+        <div class="mood-label" style="color:#10B981">Tranquilo</div>
+        <div class="mood-meaning">Estado normal. Ojos atentos y abiertos.</div>
+      </div>
+
+      <div class="mood-card m-happy">
+        <div class="mood-screen">
+          <svg width="58" height="34" viewBox="0 0 58 34">
+            <rect x="3" y="2" width="22" height="16" rx="4" fill="#FCD34D"/>
+            <rect x="33" y="2" width="22" height="16" rx="4" fill="#FCD34D"/>
+            <rect x="7" y="5" width="8" height="8" rx="2" fill="rgba(0,0,0,0.25)"/>
+            <rect x="37" y="5" width="8" height="8" rx="2" fill="rgba(0,0,0,0.25)"/>
+            <path d="M10 27 Q29 21 48 27" stroke="#FCD34D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="mood-label" style="color:#F59E0B">Feliz</div>
+        <div class="mood-meaning">Ojos brillantes y sonrisa animada.</div>
+      </div>
+
+      <div class="mood-card m-tired">
+        <div class="mood-screen">
+          <svg width="58" height="28" viewBox="0 0 58 28">
+            <rect x="3" y="8" width="22" height="12" rx="4" fill="#A78BFA" opacity="0.7"/>
+            <rect x="33" y="8" width="22" height="12" rx="4" fill="#A78BFA" opacity="0.7"/>
+            <rect x="7" y="11" width="8" height="5" rx="1.5" fill="rgba(0,0,0,0.2)"/>
+            <rect x="37" y="11" width="8" height="5" rx="1.5" fill="rgba(0,0,0,0.2)"/>
+          </svg>
+        </div>
+        <div class="mood-label" style="color:#8B5CF6">Cansado</div>
+        <div class="mood-meaning">Ojos a medio cerrar. Modo descanso.</div>
+      </div>
+
+      <div class="mood-card m-angry">
+        <div class="mood-screen">
+          <svg width="58" height="28" viewBox="0 0 58 28">
+            <polygon points="3,4 25,4 25,20 14,26 3,20" fill="#F87171"/>
+            <polygon points="33,4 55,4 55,20 44,26 33,20" fill="#F87171"/>
+            <rect x="7" y="10" width="8" height="6" rx="1.5" fill="rgba(0,0,0,0.2)"/>
+            <rect x="37" y="10" width="8" height="6" rx="1.5" fill="rgba(0,0,0,0.2)"/>
+          </svg>
+        </div>
+        <div class="mood-label" style="color:#EF4444">Enojado</div>
+        <div class="mood-meaning">Cejas fruncidas. Expresión intensa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SENSOR DE LUZ -->
+<section>
+  <div class="wrapper">
+    <div class="section-chip">Sensor de luz</div>
+    <h2 class="section-title">Se adapta a tu rutina</h2>
+    <p class="section-intro">OttoBot tiene un sensor que mide la luz del cuarto. Solo hace ruido y movimiento cuando sabe que estás despierto.</p>
+
+    <div class="ldr-grid">
+      <div class="ldr-card day">
+        <span class="ldr-big-icon">☀️</span>
+        <div class="ldr-title">De día</div>
+        <div class="ldr-sub">Modo activo</div>
+        <ul class="ldr-list">
+          <li><span class="check-yes">✓</span> Muestra animación en pantalla</li>
+          <li><span class="check-yes">✓</span> Suena el buzzer</li>
+          <li><span class="check-yes">✓</span> Se mueve y baila</li>
+          <li><span class="check-yes">✓</span> Muestra el recordatorio</li>
+        </ul>
+      </div>
+
+      <div class="ldr-card night">
+        <span class="ldr-big-icon">🌙</span>
+        <div class="ldr-title">De noche</div>
+        <div class="ldr-sub">Modo silencioso</div>
+        <ul class="ldr-list">
+          <li><span class="check-no">✗</span> No suena</li>
+          <li><span class="check-no">✗</span> No se mueve</li>
+          <li><span class="check-yes">✓</span> Solo muestra el texto</li>
+          <li><span class="check-yes">✓</span> Cambia a cara de cansado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- APP -->
+<section class="app-section">
+  <div class="wrapper">
+    <div class="section-chip">App móvil</div>
+    <h2 class="section-title">Todo desde tu celular</h2>
+    <p class="section-intro">La app Flutter se conecta al robot por Bluetooth. Sin cables, sin complicaciones. Tienes el control total.</p>
+
+    <div class="app-actions">
+      <div class="action-item">
+        <span class="action-icon">➕</span>
+        <div class="action-label">Crear recordatorio</div>
+      </div>
+      <div class="action-item">
+        <span class="action-icon">✏️</span>
+        <div class="action-label">Editarlo</div>
+      </div>
+      <div class="action-item">
+        <span class="action-icon">🗑️</span>
+        <div class="action-label">Borrarlo</div>
+      </div>
+      <div class="action-item">
+        <span class="action-icon">💬</span>
+        <div class="action-label">Enviar un mensaje</div>
+      </div>
+      <div class="action-item">
+        <span class="action-icon">🔗</span>
+        <div class="action-label">Probar la conexión</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MOVIMIENTOS -->
+<section>
+  <div class="wrapper">
+    <div class="section-chip">Animaciones</div>
+    <h2 class="section-title">OttoBot sabe moverse</h2>
+    <p class="section-intro">Desde la app o desde internet puedes pedirle que haga movimientos especiales. Cada uno tiene su propio estilo.</p>
+
+    <div class="moves-grid">
+      <div class="move-card">
+        <span class="move-emoji">🔍</span>
+        <div>
+          <div class="move-name">Escanear</div>
+          <div class="move-desc">Animación de búsqueda.</div>
+        </div>
+      </div>
+      <div class="move-card">
+        <span class="move-emoji">🥰</span>
+        <div>
+          <div class="move-name">Ser tierno</div>
+          <div class="move-desc">Expresión amigable y dulce.</div>
+        </div>
+      </div>
+      <div class="move-card">
+        <span class="move-emoji">🏆</span>
+        <div>
+          <div class="move-name">Celebrar</div>
+          <div class="move-desc">Animación de victoria.</div>
+        </div>
+      </div>
+      <div class="move-card">
+        <span class="move-emoji">🙇</span>
+        <div>
+          <div class="move-name">Saludar</div>
+          <div class="move-desc">Hace una reverencia.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA FINAL -->
+<div class="cta">
+  <div class="wrapper">
+    <h2 class="cta-title">No es solo una alarma.<br>Es <span>tu robot.</span></h2>
+    <p class="cta-sub">OttoBot Agenda combina tecnología, diseño y personalidad para que nunca más olvides lo que importa y además te arranque una sonrisa.</p>
+
+    <div class="cta-pills">
+      <span class="cta-pill">🖨️ Cuerpo impreso en 3D</span>
+      <span class="cta-pill">📱 App Flutter por Bluetooth</span>
+      <span class="cta-pill">🌐 Control por WiFi</span>
+      <span class="cta-pill">🕐 Reloj interno</span>
+    </div>
+
+    <div class="footer">
+      <div class="footer-brand">OttoBot Agenda Inteligente</div>
+      <div class="footer-sub">Grupo 4 · Arquitectura de Computadoras</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
